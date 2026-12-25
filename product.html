@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'" />
+  <script src="js/theme-init.js"></script>
+  <meta name="description" content="Product details — NOVA" />
+  <title>Product — NOVA</title>
+
+  <link rel="icon" href="images/general/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  
+  <style>
+    /* Page-specific styles for product detail */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--sp-8);
+      padding-block: var(--sp-7) var(--sp-9);
+      align-items: start;
+    }
+    .product-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+    .product-gallery__main {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: var(--bg-sunken);
+    }
+    .product-gallery__main img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .product-gallery__thumbs {
+      display: flex;
+      gap: var(--sp-3);
+    }
+    .product-gallery__thumb {
+      width: 80px; height: 80px;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color var(--dur-fast);
+    }
+    .product-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .product-gallery__thumb.is-active { border-color: var(--accent); }
+    
+    .product-info h1 {
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      margin-bottom: var(--sp-2);
+    }
+    .product-info__price-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-4);
+    }
+    .product-info__price { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--accent); }
+    .product-info__old-price { font-size: var(--fs-base); color: var(--text-faint); text-decoration: line-through; }
+    
+    .product-options { margin-block: var(--sp-6); }
+    .option-group { margin-bottom: var(--sp-5); }
+    .option-label { font-size: var(--fs-sm); font-weight: var(--fw-semibold); margin-bottom: var(--sp-2); display: block; }
+    .option-swatches { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+    .swatch-btn {
+      padding: 8px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      font-size: var(--fs-sm);
+      transition: all var(--dur-fast);
+    }
+    .swatch-btn:hover { border-color: var(--border-strong); }
+    .swatch-btn.is-active { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); font-weight: var(--fw-semibold); }
+    
+    .add-to-cart-row {
+      display: flex;
+      gap: var(--sp-3);
+      margin-top: var(--sp-6);
+    }
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+    .quantity-selector button {
+      width: 44px; height: 48px;
+      background: transparent; border: none; cursor: pointer;
+      color: var(--text); font-size: 1.2rem;
+    }
+    .quantity-selector button:hover { background: var(--bg-sunken); }
+    .quantity-selector input {
+      width: 40px; height: 48px;
+      border: none; background: transparent;
+      text-align: center; font-weight: var(--fw-semibold); color: var(--text);
+      -moz-appearance: textfield;
+    }
+    .quantity-selector input::-webkit-outer-spin-button,
+    .quantity-selector input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    @media (max-width: 900px) {
+      .product-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/cinematic.css" />
+</head>
+<body>
+
+  <!-- Header (Same as Shop) -->
+  <div class="announcement" id="announcement-bar">
+    <span>Free express shipping on orders over $150</span>
+    <button class="announcement__close" id="announcement-close" aria-label="Dismiss announcement"><i class="fas fa-xmark"></i></button>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <button class="hamburger" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><i class="fas fa-bars"></i></button>
+      <a href="index.html" class="logo" aria-label="NOVA home">NOVA<span>.</span></a>
+      <nav class="nav nav--desktop" aria-label="Primary">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="shop.html" class="nav__link">Shop</a>
+        <div class="dropdown">
+          <a href="#" class="nav__link" data-dropdown-toggle aria-expanded="false" role="button" style="display:flex; align-items:center; gap:6px;">
+            Categories <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:0.7em;"></i>
+          </a>
+          <div class="dropdown__menu">
+            <a href="shop.html?category=audio" class="dropdown__item">Audio</a>
+            <a href="shop.html?category=wearables" class="dropdown__item">Wearables</a>
+            <a href="shop.html?category=smarthome" class="dropdown__item">Smart Home</a>
+            <a href="shop.html?category=photography" class="dropdown__item">Photography</a>
+            <a href="shop.html?category=accessories" class="dropdown__item">Accessories</a>
+          </div>
+        </div>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle theme">
+          <i class="fas fa-moon icon-moon" aria-hidden="true"></i><i class="fas fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+        <button class="header-icon" data-search-trigger aria-label="Search"><i class="fas fa-magnifying-glass"></i></button>
+        <a href="account.html" class="header-icon" aria-label="Account"><i class="fas fa-user"></i></a>
+        <a href="wishlist.html" class="header-icon" aria-label="Wishlist"><i class="fas fa-heart"></i><span class="header-icon__count" id="header-wishlist-count">0</span></a>
+        <a href="cart.html" class="header-icon" aria-label="Cart"><i class="fas fa-bag-shopping"></i><span class="header-icon__count" id="header-cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer & Search Overlay (Same as before) -->
+  <div class="drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer__header">
+      <a href="index.html" class="logo">NOVA<span>.</span></a>
+      <button class="drawer__close" id="mobile-drawer-close" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="drawer__content">
+            <nav class="drawer__nav" aria-label="Mobile Primary">
+        <a href="index.html" class="drawer__link">Home</a>
+        <a href="shop.html" class="drawer__link">Shop</a>
+        <a href="shop.html?category=audio" class="drawer__link">Audio</a>
+        <a href="shop.html?category=wearables" class="drawer__link">Wearables</a>
+        <a href="shop.html?category=smarthome" class="drawer__link">Smart Home</a>
+        <a href="shop.html?category=photography" class="drawer__link">Photography</a>
+        <a href="shop.html?category=accessories" class="drawer__link">Accessories</a>
+        <a href="about.html" class="drawer__link">About</a>
+        <a href="contact.html" class="drawer__link">Contact</a>
+        <a href="faq.html" class="drawer__link">FAQ</a>
+      </nav>
+    </div>
+  </div>
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+    <div class="search-overlay__header">
+      <i class="fas fa-magnifying-glass text-mute"></i>
+      <input type="search" class="search-overlay__input" id="search-input" placeholder="Search products..." aria-label="Search input" />
+      <button class="search-overlay__close" id="search-close" aria-label="Close search"><i class="fas fa-xmark"></i></button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <!-- Breadcrumbs -->
+    <div class="container" style="padding-top: var(--sp-5); font-size: var(--fs-sm); color: var(--text-mute);">
+      <a href="index.html" style="color: inherit;">Home</a> <i class="fas fa-chevron-right" style="font-size:0.7em; margin: 0 8px;"></i>
+      <a href="shop.html" style="color: inherit;">Shop</a> <i class="fas fa-chevron-right" style="font-size:0.7em; margin: 0 8px;"></i>
+      <span id="breadcrumb-title">Product</span>
+    </div>
+
+    <!-- Product Layout -->
+    <div class="container product-layout" id="product-container">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Related products -->
+    <section class="container section" id="related-section" hidden>
+      <div class="section__head">
+        <div>
+          <p class="eyebrow mb-2">Complete the set</p>
+          <h2 class="section__title">You may also like</h2>
+        </div>
+        <a href="shop.html" class="btn btn--ghost">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="ds-grid-products" id="related-grid"></div>
+    </section>
+  </main>
+
+  <!-- Footer (Same as before) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">NOVA<span>.</span></a>
+          <p>Premium tech electronics designed for daily ritual. Engineered with precision, delivered with care.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+                        <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html?category=audio">Audio</a></li>
+            <li><a href="shop.html?category=wearables">Wearables</a></li>
+            <li><a href="shop.html?category=smarthome">Smart Home</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="order-tracking.html">Track Order</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About NOVA</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+          <form class="newsletter-form" novalidate>
+            <input type="email" class="input" placeholder="Enter your email" required aria-label="Email address" maxlength="120" autocomplete="email" />
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NOVA. All rights reserved.</p>
+        <div class="footer-payments">
+          <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-amex"></i><i class="fab fa-cc-paypal"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/product.js"></script>
+  <script src="js/cinematic.js"></script>
+</body>
+</html>

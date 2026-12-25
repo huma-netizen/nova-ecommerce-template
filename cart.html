@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'" />
+  <script src="js/theme-init.js"></script>
+  <meta name="description" content="Your shopping bag — review items, apply a coupon, and check out at NOVA." />
+  <title>Your Bag — NOVA</title>
+
+  <link rel="icon" href="images/general/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/cinematic.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="announcement" id="announcement-bar">
+    <span>Free express shipping on orders over $150</span>
+    <button class="announcement__close" id="announcement-close" aria-label="Dismiss announcement"><i class="fas fa-xmark"></i></button>
+  </div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <button class="hamburger" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><i class="fas fa-bars"></i></button>
+      <a href="index.html" class="logo" aria-label="NOVA home">NOVA<span>.</span></a>
+      <nav class="nav nav--desktop" aria-label="Primary">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="shop.html" class="nav__link">Shop</a>
+        <div class="dropdown">
+          <a href="#" class="nav__link" data-dropdown-toggle aria-expanded="false" role="button" style="display:flex; align-items:center; gap:6px;">
+            Categories <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:0.7em;"></i>
+          </a>
+          <div class="dropdown__menu">
+            <a href="shop.html?category=audio" class="dropdown__item">Audio</a>
+            <a href="shop.html?category=wearables" class="dropdown__item">Wearables</a>
+            <a href="shop.html?category=smarthome" class="dropdown__item">Smart Home</a>
+            <a href="shop.html?category=photography" class="dropdown__item">Photography</a>
+            <a href="shop.html?category=accessories" class="dropdown__item">Accessories</a>
+          </div>
+        </div>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle theme">
+          <i class="fas fa-moon icon-moon" aria-hidden="true"></i><i class="fas fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+        <button class="header-icon" data-search-trigger aria-label="Search"><i class="fas fa-magnifying-glass"></i></button>
+        <a href="account.html" class="header-icon" aria-label="Account"><i class="fas fa-user"></i></a>
+        <a href="wishlist.html" class="header-icon" aria-label="Wishlist"><i class="fas fa-heart"></i><span class="header-icon__count" id="header-wishlist-count">0</span></a>
+        <a href="cart.html" class="header-icon" aria-label="Cart"><i class="fas fa-bag-shopping"></i><span class="header-icon__count" id="header-cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer & Search Overlay (Same as before) -->
+  <div class="drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer__header">
+      <a href="index.html" class="logo">NOVA<span>.</span></a>
+      <button class="drawer__close" id="mobile-drawer-close" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="drawer__content">
+            <nav class="drawer__nav" aria-label="Mobile Primary">
+        <a href="index.html" class="drawer__link">Home</a>
+        <a href="shop.html" class="drawer__link">Shop</a>
+        <a href="shop.html?category=audio" class="drawer__link">Audio</a>
+        <a href="shop.html?category=wearables" class="drawer__link">Wearables</a>
+        <a href="shop.html?category=smarthome" class="drawer__link">Smart Home</a>
+        <a href="shop.html?category=photography" class="drawer__link">Photography</a>
+        <a href="shop.html?category=accessories" class="drawer__link">Accessories</a>
+        <a href="about.html" class="drawer__link">About</a>
+        <a href="contact.html" class="drawer__link">Contact</a>
+        <a href="faq.html" class="drawer__link">FAQ</a>
+      </nav>
+    </div>
+  </div>
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+    <div class="search-overlay__header">
+      <i class="fas fa-magnifying-glass text-mute"></i>
+      <input type="search" class="search-overlay__input" id="search-input" placeholder="Search products..." aria-label="Search input" />
+      <button class="search-overlay__close" id="search-close" aria-label="Close search"><i class="fas fa-xmark"></i></button>
+    </div>
+  </div>
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="container">
+    <div style="padding-block: var(--sp-8) var(--sp-4);">
+      <h1 class="display" style="font-size: var(--fs-3xl);">Your Bag</h1>
+    </div>
+
+    <!-- Rendered by cart.js -->
+    <div class="cart-layout" id="cart-page-layout"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">NOVA<span>.</span></a>
+          <p>Premium tech electronics designed for daily ritual. Engineered with precision, delivered with care.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+                        <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html?category=audio">Audio</a></li>
+            <li><a href="shop.html?category=wearables">Wearables</a></li>
+            <li><a href="shop.html?category=smarthome">Smart Home</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="order-tracking.html">Track Order</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About NOVA</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+          <form class="newsletter-form" novalidate>
+            <input type="email" class="input" placeholder="Enter your email" required aria-label="Email address" maxlength="120" autocomplete="email" />
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NOVA. All rights reserved.</p>
+        <div class="footer-payments">
+          <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-amex"></i><i class="fab fa-cc-paypal"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cinematic.js"></script>
+</body>
+</html>

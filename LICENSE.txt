@@ -1,0 +1,29 @@
+NOVA — Premium Tech E-Commerce Template
+Template License (Standard)
+
+Copyright (c) 2026 NOVA Template. All rights reserved.
+
+You may use this template for ONE end product (one store or one client project)
+after purchase. You may customize the HTML, CSS, JavaScript, text and images.
+
+You may NOT:
+- Resell, share, give away or redistribute the template files as a template,
+  theme, starter kit, or source code, in whole or in part.
+- Publish the template files in a public repository or file-sharing service.
+- Use the template to build a competing template or template marketplace item.
+
+You may use it for a commercial store, including selling your own products.
+The license is a single-use license. For each extra store or client project,
+buy another copy.
+
+Third-party assets:
+- Font Awesome Free 6.5.1 (icons) is loaded from cdnjs and is licensed under
+  the Font Awesome Free License (CC BY 4.0 for icons, SIL OFL 1.1 for fonts,
+  MIT for code).
+- Google Fonts (DM Sans, Manrope) are loaded from Google Fonts and licensed
+  under the SIL Open Font License 1.1.
+- Product and banner images included with the template are licensed for use
+  with this template only.
+
+This template is provided "as is", without warranty of any kind. The seller
+is not liable for any claim, damage or loss that results from using it.

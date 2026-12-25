@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'" />
+  <script src="js/theme-init.js"></script>
+  <meta name="description" content="The page you are looking for was not found — NOVA." />
+  <title>Page Not Found — NOVA</title>
+
+  <link rel="icon" href="images/general/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <style>
+    .error-page {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--sp-8) var(--sp-4);
+    }
+    .error-code {
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 20vw, 14rem);
+      font-weight: var(--fw-bold);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      background: linear-gradient(135deg, var(--text) 0%, var(--text-faint) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--sp-2);
+    }
+    .error-page h1 {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      margin-bottom: var(--sp-4);
+    }
+    .error-page p {
+      color: var(--text-mute);
+      font-size: var(--fs-md);
+      max-width: 44ch;
+      margin-bottom: var(--sp-7);
+    }
+  </style>
+  <link rel="stylesheet" href="css/cinematic.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner" style="justify-content: center;">
+      <a href="index.html" class="logo" aria-label="NOVA home">NOVA<span>.</span></a>
+    </div>
+  </header>
+
+  <main class="error-page container">
+    <div class="error-code">404</div>
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist, has been moved, or is temporarily unavailable.</p>
+    <div style="display: flex; gap: var(--sp-3); flex-wrap: wrap; justify-content: center;">
+      <a href="index.html" class="btn btn--primary">Return home</a>
+      <a href="shop.html" class="btn btn--secondary">Continue shopping</a>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cinematic.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'" />
+  <script src="js/theme-init.js"></script>
+  <meta name="description" content="Sign in to your NOVA account or create a new one." />
+  <title>Sign In — NOVA</title>
+
+  <link rel="icon" href="images/general/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  
+  <style>
+    /* --- 3D Background Canvas --- */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* --- Auth Page Layout --- */
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-6) var(--sp-4);
+      position: relative;
+      z-index: 1;
+      perspective: 1500px; /* Required for 3D flip */
+    }
+
+    /* --- 3D Flip Container --- */
+    .flip-container {
+      width: 100%;
+      max-width: 420px;
+      height: 520px; /* Fixed height to prevent layout shift */
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    .flip-container.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* --- Card Faces --- */
+    .flip-face {
+      -webkit-backface-visibility: hidden;
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: rgba(255, 255, 255, 0.85); /* Glassmorphism */
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--r-xl);
+      padding: var(--sp-7);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    }
+    [data-theme="dark"] .flip-face {
+      background: rgba(22, 21, 20, 0.85);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: var(--sp-6);
+    }
+    .auth-header h1 {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      margin-bottom: var(--sp-2);
+    }
+
+    /* Error state for inputs */
+    .field--error .input { border-color: var(--danger); }
+    .field--error .field__error { display: block; }
+  </style>
+  <link rel="stylesheet" href="css/cinematic.css" />
+</head>
+<body>
+
+  <!-- 3D Animated Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Header (Simplified) -->
+  <header class="site-header" style="background: transparent; border: none; position: absolute; top: 0; width: 100%; z-index: 2;">
+    <div class="container site-header__inner" style="justify-content: center;">
+      <a href="index.html" class="logo" aria-label="NOVA home">NOVA<span>.</span></a>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="flip-container" id="auth-flip-container">
+      
+      <!-- FRONT: Login -->
+      <div class="flip-face flip-front" id="card-front">
+        <div class="auth-header">
+          <h1>Welcome back</h1>
+          <p class="text-mute" style="font-size: var(--fs-sm);">Sign in to your NOVA account.</p>
+        </div>
+
+        <form id="login-form" style="flex: 1; display: flex; flex-direction: column;">
+          <div class="field">
+            <label class="field__label" for="login-email">Email Address</label>
+            <input class="input" type="email" id="login-email" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="login-password">Password</label>
+            <input class="input" type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" minlength="8" />
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-5);">
+            <label class="check"><input type="checkbox" id="remember-me" checked /> Remember me</label>
+            <a href="#" class="text-mute" style="font-size: var(--fs-sm);" data-forgot-password>Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg w-100" style="margin-top: auto;">Sign In</button>
+        </form>
+
+        <div style="text-align: center; margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--text-mute);">
+          Don't have an account? <a href="#" id="flip-to-register" style="font-weight: 600;">Create one</a>
+        </div>
+      </div>
+
+      <!-- BACK: Register -->
+      <div class="flip-face flip-back" id="card-back">
+        <div class="auth-header">
+          <h1>Create an account</h1>
+          <p class="text-mute" style="font-size: var(--fs-sm);">Join NOVA for exclusive access.</p>
+        </div>
+
+        <form id="register-form" style="flex: 1; display: flex; flex-direction: column;">
+          <div class="field">
+            <label class="field__label" for="reg-name">Full Name</label>
+            <input class="input" type="text" id="reg-name" required placeholder="Alex Rivera" autocomplete="name" maxlength="60" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="reg-email">Email Address</label>
+            <input class="input" type="email" id="reg-email" required placeholder="you@example.com" autocomplete="email" maxlength="120" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="reg-password">Password</label>
+            <input class="input" type="password" id="reg-password" required placeholder="At least 8 characters" autocomplete="new-password" minlength="8" maxlength="128" />
+          </div>
+          
+          <label class="check" style="margin-bottom: var(--sp-4);">
+            <input type="checkbox" required /> I agree to the Terms & Privacy Policy
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--lg w-100" style="margin-top: auto;">Create Account</button>
+        </form>
+
+        <div style="text-align: center; margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--text-mute);">
+          Already have an account? <a href="#" id="flip-to-login" style="font-weight: 600;">Sign in</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+<script src="js/cinematic.js"></script>
+</body>
+</html>

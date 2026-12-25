@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'" />
+  <script src="js/theme-init.js"></script>
+  <meta name="description" content="NOVA — Premium tech electronics designed for daily ritual. Shop headphones, smartwatches, cameras, and smart home devices." />
+  <meta name="theme-color" content="#f2f0eb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NOVA — Premium Tech Electronics" />
+  <meta property="og:description" content="Experience sound, wearables, and smart home tech designed with intention." />
+  <meta property="og:image" content="images/general/og-image.jpg" />
+  <meta property="og:url" content="https://nova.store/" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NOVA — Premium Tech Electronics" />
+  <meta name="twitter:description" content="Experience sound, wearables, and smart home tech designed with intention." />
+
+  <title>NOVA — Premium Tech Electronics</title>
+
+  <link rel="icon" href="images/general/favicon.svg" type="image/svg+xml">
+
+  <!-- Preconnect for font performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons (pinned + Subresource Integrity) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/cinematic.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement" id="announcement-bar">
+    <span>Free express shipping on orders over $150</span>
+    <button class="announcement__close" id="announcement-close" aria-label="Dismiss announcement">
+      <i class="fas fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <button class="hamburger" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <a href="index.html" class="logo" aria-label="NOVA home">NOVA<span>.</span></a>
+
+      <nav class="nav nav--desktop" aria-label="Primary">
+        <a href="index.html" class="nav__link is-active">Home</a>
+        <a href="shop.html" class="nav__link">Shop</a>
+        <div class="dropdown">
+          <a href="#" class="nav__link" data-dropdown-toggle aria-expanded="false" role="button" style="display:flex; align-items:center; gap:6px;">
+            Categories <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:0.7em;"></i>
+          </a>
+          <div class="dropdown__menu">
+            <a href="shop.html?category=audio" class="dropdown__item">Audio</a>
+            <a href="shop.html?category=wearables" class="dropdown__item">Wearables</a>
+            <a href="shop.html?category=smarthome" class="dropdown__item">Smart Home</a>
+            <a href="shop.html?category=photography" class="dropdown__item">Photography</a>
+            <a href="shop.html?category=accessories" class="dropdown__item">Accessories</a>
+          </div>
+        </div>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle theme">
+          <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+        <button class="header-icon" data-search-trigger aria-label="Search">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+        <a href="account.html" class="header-icon" aria-label="Account">
+          <i class="fas fa-user" aria-hidden="true"></i>
+        </a>
+        <a href="wishlist.html" class="header-icon" aria-label="Wishlist">
+          <i class="fas fa-heart" aria-hidden="true"></i>
+          <span class="header-icon__count" id="header-wishlist-count">0</span>
+        </a>
+        <a href="cart.html" class="header-icon" aria-label="Cart">
+          <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+          <span class="header-icon__count" id="header-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer__header">
+      <a href="index.html" class="logo">NOVA<span>.</span></a>
+      <button class="drawer__close" id="mobile-drawer-close" aria-label="Close menu">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="drawer__content">
+            <nav class="drawer__nav" aria-label="Mobile Primary">
+        <a href="index.html" class="drawer__link">Home</a>
+        <a href="shop.html" class="drawer__link">Shop</a>
+        <a href="shop.html?category=audio" class="drawer__link">Audio</a>
+        <a href="shop.html?category=wearables" class="drawer__link">Wearables</a>
+        <a href="shop.html?category=smarthome" class="drawer__link">Smart Home</a>
+        <a href="shop.html?category=photography" class="drawer__link">Photography</a>
+        <a href="shop.html?category=accessories" class="drawer__link">Accessories</a>
+        <a href="about.html" class="drawer__link">About</a>
+        <a href="contact.html" class="drawer__link">Contact</a>
+        <a href="faq.html" class="drawer__link">FAQ</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+    <div class="search-overlay__header">
+      <i class="fas fa-magnifying-glass text-mute" aria-hidden="true"></i>
+      <input type="search" class="search-overlay__input" id="search-input" placeholder="Search products, collections..." aria-label="Search input" autocomplete="off" />
+      <button class="search-overlay__close" id="search-close" aria-label="Close search">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="search-overlay__body"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- 1. Cinematic Hero -->
+    <section class="container hero-home">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="hero-ambient__glow hero-ambient__glow--a"></span>
+        <span class="hero-ambient__glow hero-ambient__glow--b"></span>
+        <span class="hero-ambient__ring"></span>
+      </div>
+      <div class="hero-home__grid">
+        <div class="hero-home__content">
+          <span class="badge badge--accent hero-pill mb-4"><span class="hero-pill__dot" aria-hidden="true"></span> New Collection · 2026</span>
+          <h1 class="hero-home__title" data-split>Precision engineered for daily ritual.</h1>
+          <p class="hero-home__desc">
+            Experience sound, wearables, and smart home tech that seamlessly integrates into your life. Designed with intention. Built to last.
+          </p>
+          <div class="hero-home__actions">
+            <a href="shop.html" class="btn btn--primary btn--lg" data-magnetic>Shop the collection <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="product.html?id=aurora-x" class="btn btn--secondary btn--lg" data-magnetic><i class="fas fa-play" aria-hidden="true"></i> Meet Aurora X</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong data-count="40" data-suffix="h">40h</strong>
+              <span>Battery life</span>
+            </div>
+            <div class="hero-metric">
+              <strong data-count="4.9" data-suffix="★">4.9★</strong>
+              <span>Average rating</span>
+            </div>
+            <div class="hero-metric">
+              <strong data-count="50" data-suffix="k+">50k+</strong>
+              <span>Happy customers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-home__media" data-hero-stage>
+          <div class="hero-stage__card" data-depth="12">
+            <img src="images/banners/hero-banner.jpg" alt="NOVA Aurora X Wireless Headphones" />
+            <div class="hero-stage__shine" aria-hidden="true"></div>
+          </div>
+          <div class="hero-float hero-float--badge hero-home__badge" data-depth="34">
+            <i class="fas fa-star text-accent" aria-hidden="true"></i>
+            Aurora X Wireless
+          </div>
+          <div class="hero-float hero-float--price" data-depth="46">
+            <span class="hero-float__label">From</span>
+            <strong>$299</strong>
+          </div>
+          <div class="hero-float hero-float--rating" data-depth="26">
+            <i class="fas fa-wand-magic-sparkles text-accent" aria-hidden="true"></i>
+            Spatial Audio
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee strip -->
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee>
+        <span>Spatial Audio</span>
+        <span>Active Noise Cancellation</span>
+        <span>40h Battery</span>
+        <span>Free Express Shipping</span>
+        <span>2-Year Warranty</span>
+        <span>Carbon-Neutral Delivery</span>
+      </div>
+    </div>
+
+    <!-- 2. Featured Categories -->
+    <section class="container section">
+      <div class="section__head" data-reveal>
+        <div>
+          <p class="eyebrow mb-2">Collections</p>
+          <h2 class="section__title">Shop by category</h2>
+          <p class="section__subtitle">Curated collections for every aspect of your digital life.</p>
+        </div>
+        <a href="shop.html" class="btn btn--ghost">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="cat-grid" id="home-categories">
+        <!-- Rendered by home.js -->
+      </div>
+    </section>
+
+    <!-- 3. Best Sellers -->
+    <section class="container section">
+      <div class="section__head" data-reveal>
+        <div>
+          <p class="eyebrow mb-2">Most loved</p>
+          <h2 class="section__title">Best Sellers</h2>
+          <p class="section__subtitle">Our most-loved pieces, chosen by you.</p>
+        </div>
+        <a href="shop.html" class="btn btn--ghost">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="ds-grid-products" id="home-bestsellers">
+        <!-- Rendered by home.js from data.js -->
+      </div>
+    </section>
+
+    <!-- 4. Promo Banner -->
+    <section class="container">
+      <div class="promo-banner" data-reveal>
+        <div class="promo-banner__content">
+          <span class="badge badge--solid mb-4">Limited Time</span>
+          <h2 class="promo-banner__title">The Studio Collection.</h2>
+          <p class="promo-banner__desc">Up to 30% off professional-grade audio equipment. Elevate your creative space.</p>
+          <a href="shop.html?category=audio" class="btn btn--primary btn--lg">Shop the sale</a>
+        </div>
+        <div class="promo-banner__media">
+          <img src="images/banners/promo-banner.jpg" alt="Studio equipment" loading="lazy" data-parallax="0.08" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. New Arrivals -->
+    <section class="container section">
+      <div class="section__head" data-reveal>
+        <div>
+          <p class="eyebrow mb-2">Just landed</p>
+          <h2 class="section__title">New Arrivals</h2>
+          <p class="section__subtitle">The latest additions to the NOVA ecosystem.</p>
+        </div>
+        <a href="shop.html?sort=newest" class="btn btn--ghost">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="ds-grid-products" id="home-new">
+        <!-- Rendered by home.js from data.js -->
+      </div>
+    </section>
+
+    <!-- 6. Benefits -->
+    <section class="container">
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fas fa-truck-fast" aria-hidden="true"></i></div>
+          <h4 class="benefit-title">Free Shipping</h4>
+          <p class="benefit-desc">On all orders over $150</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+          <h4 class="benefit-title">2-Year Warranty</h4>
+          <p class="benefit-desc">Covers all manufacturing defects</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fas fa-rotate-left" aria-hidden="true"></i></div>
+          <h4 class="benefit-title">30-Day Returns</h4>
+          <p class="benefit-desc">Not satisfied? Send it back.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fas fa-headset" aria-hidden="true"></i></div>
+          <h4 class="benefit-title">24/7 Support</h4>
+          <p class="benefit-desc">We're always here to help.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Testimonials -->
+    <section class="container section">
+      <div class="section__head" style="justify-content: center; text-align: center;" data-reveal>
+        <div>
+          <p class="eyebrow mb-2">Reviews</p>
+          <h2 class="section__title">What our customers say</h2>
+          <p class="section__subtitle mx-auto">Real reviews from verified buyers.</p>
+        </div>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card" data-tilt>
+          <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+          <p class="testimonial-quote">"The build quality on the Aurora X is absolutely stunning. The sound is rich and balanced. Best headphones I've owned."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JD</div>
+            <div class="testimonial-info">
+              <h5>James Dalton</h5>
+              <span>Verified Buyer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-tilt>
+          <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+          <p class="testimonial-quote">"NOVA's attention to detail is unmatched. From the packaging to the daily use of my Orbit watch, everything feels premium."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MC</div>
+            <div class="testimonial-info">
+              <h5>Maya Chen</h5>
+              <span>Verified Buyer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-tilt>
+          <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+          <p class="testimonial-quote">"Shipping was incredibly fast, and the customer service team helped me pick the perfect smart home setup. 10/10."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">ER</div>
+            <div class="testimonial-info">
+              <h5>Elena Rivera</h5>
+              <span>Verified Buyer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">NOVA<span>.</span></a>
+          <p>Premium tech electronics designed for daily ritual. Engineered with precision, delivered with care.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html?category=audio">Audio</a></li>
+            <li><a href="shop.html?category=wearables">Wearables</a></li>
+            <li><a href="shop.html?category=smarthome">Smart Home</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="order-tracking.html">Track Order</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About NOVA</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+          <form class="newsletter-form" novalidate>
+            <input type="email" class="input" placeholder="Enter your email" required aria-label="Email address" maxlength="120" autocomplete="email" />
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NOVA. All rights reserved.</p>
+        <div class="footer-payments">
+          <i class="fab fa-cc-visa" aria-hidden="true"></i>
+          <i class="fab fa-cc-mastercard" aria-hidden="true"></i>
+          <i class="fab fa-cc-amex" aria-hidden="true"></i>
+          <i class="fab fa-cc-paypal" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cinematic.js"></script>
+</body>
+</html>

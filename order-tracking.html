@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'" />
+  <script src="js/theme-init.js"></script>
+  <meta name="description" content="Track the status of your NOVA order." />
+  <title>Track Order — NOVA</title>
+
+  <link rel="icon" href="images/general/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  
+  <style>
+    .tracking-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-6);
+      max-width: 500px;
+      margin: var(--sp-8) auto 0;
+      position: relative;
+    }
+    .tracking-timeline::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 15px;
+      width: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .timeline-step {
+      display: flex;
+      gap: var(--sp-5);
+      position: relative;
+      z-index: 1;
+      opacity: 0.4;
+    }
+    .timeline-step.is-done, .timeline-step.is-active {
+      opacity: 1;
+    }
+    .timeline-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-mute);
+      font-size: 0.8rem;
+    }
+    .timeline-step.is-done .timeline-icon {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+    .timeline-step.is-active .timeline-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+      box-shadow: 0 0 0 4px var(--accent-tint);
+    }
+    .timeline-content {
+      padding-top: 4px;
+    }
+    .timeline-content h4 {
+      margin: 0 0 4px;
+      font-size: var(--fs-base);
+      font-family: var(--font-display);
+    }
+    .timeline-content p {
+      margin: 0;
+      font-size: var(--fs-sm);
+      color: var(--text-mute);
+    }
+    .track-form {
+      display: flex;
+      gap: var(--sp-3);
+      max-width: 500px;
+      margin: var(--sp-6) auto 0;
+    }
+    @media (max-width: 520px) {
+      .track-form { flex-direction: column; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/cinematic.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner" style="justify-content: center;">
+      <a href="index.html" class="logo" aria-label="NOVA home">NOVA<span>.</span></a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: var(--sp-8); text-align: center;">
+    <h1 class="display mb-2" style="font-size: var(--fs-3xl);">Order Tracking</h1>
+    <p class="lead">Track the status of your recent purchase.</p>
+
+    <div id="tracking-details" style="max-width: 500px; margin: var(--sp-6) auto; text-align: left;"></div>
+
+    <form class="track-form" id="track-form" novalidate>
+      <input type="text" class="input" id="track-order-input" placeholder="Enter order number (e.g. NOVA-AB12CD34)" aria-label="Order number" maxlength="24" autocomplete="off" />
+      <button type="submit" class="btn btn--primary">Track</button>
+    </form>
+
+    <div class="tracking-timeline" id="timeline">
+      <!-- Injected by JS -->
+    </div>
+
+    <div style="margin-top: var(--sp-8);">
+      <a href="shop.html" class="btn btn--secondary">Back to Shop</a>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  
+  <script src="js/order.js"></script>
+  <script src="js/cinematic.js"></script>
+</body>
+</html>
