@@ -1,3 +1,22 @@
+# OS junk
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Editor and IDE folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
 *.log
+
+# Local secrets — never commit keys or credentials
+.env
+.env.*
+*.local
+
+# Dependencies and build output (this template has no build step, but safe if added)
+node_modules/
+dist/
